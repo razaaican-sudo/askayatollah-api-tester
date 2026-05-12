@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AskAyatollah — Islamic Rulings AI</title>
+  <meta name="description" content="Get answers on Islamic jurisprudence based on Ayatollah Sistani's rulings. AI-powered, source-cited." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/static/chat.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ══════════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">☪</div>
+        <div>
+          <div class="sidebar-logo-name">AskAyatollah</div>
+          <div class="sidebar-logo-sub">Islamic Rulings AI</div>
+        </div>
+      </div>
+      <button class="btn-new-chat" onclick="newChat()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Conversation
+      </button>
+    </div>
+
+    <div class="sidebar-section-label">Recent</div>
+
+    <div class="sidebar-list" id="history-list">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="sidebar-footer">
+      Based on Ayatollah Sistani's rulings<br/>
+      <span style="font-family:'Amiri',serif;font-size:13px;color:#9ca3af;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</span>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════════
+       MAIN
+  ══════════════════════════════════════════ -->
+  <div class="main">
+
+    <!-- Header -->
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title" id="chat-title">Islamic Rulings Assistant</div>
+        <div class="chat-header-sub">Ayatollah Sistani · Shia Jurisprudence</div>
+      </div>
+      <div class="status-badge" id="status-badge">Connecting…</div>
+    </div>
+
+    <!-- Chat scroll -->
+    <div class="chat-scroll" id="chat-scroll">
+
+      <!-- Welcome -->
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">☪</div>
+        <div class="welcome-arabic">السَّلامُ عَلَيْكُم وَرَحْمَةُ اللَّه</div>
+        <h1>Ask About Islamic Rulings</h1>
+        <p>
+          Get structured answers with exact masail (rulings) and source citations
+          from Ayatollah Sistani's jurisprudence.
+        </p>
+
+        <div class="init-banner hidden" id="init-banner">
+          <div class="init-spin"></div>
+          <span>Establishing secure connection…</span>
+        </div>
+
+        <div class="suggestions">
+          <div class="chip" onclick="askSuggestion('What are the rulings regarding Kur water?')">💧 Rulings on Kur water</div>
+          <div class="chip" onclick="askSuggestion('What are the rulings regarding marriage (nikah)?')">💍 Rulings on Marriage</div>
+          <div class="chip" onclick="askSuggestion('What are the conditions and rulings for wudhu?')">🤲 Rulings on Wudhu</div>
+          <div class="chip" onclick="askSuggestion('What are the rulings for ghusl janabat?')">🚿 Rulings on Ghusl</div>
+          <div class="chip" onclick="askSuggestion('What are the rulings regarding fasting in Ramadan?')">🌙 Fasting Rulings</div>
+          <div class="chip" onclick="askSuggestion('What things make something najis?')">⚠️ Causes of Najasah</div>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div id="messages" style="display:none;"></div>
+
+    </div><!-- /chat-scroll -->
+
+    <!-- Input -->
+    <div class="input-area">
+      <div class="input-box">
+        <textarea
+          id="user-input"
+          rows="1"
+          placeholder="Ask about Islamic rulings…"
+          autocomplete="off"
+          spellcheck="true"
+        ></textarea>
+        <button id="btn-send" onclick="sendMessage()" disabled title="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="input-hint">Press Enter to send &nbsp;·&nbsp; Shift+Enter for new line</div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script src="/static/chat.js"></script>
+</body>
+</html>
